@@ -1,0 +1,49 @@
+<div style="padding: 30px; font-family: Arial;">
+  <h2>Employee Management</h2>
+
+  <div style="margin-bottom: 20px;">
+    <input [(ngModel)]="newEmployee.name"
+           placeholder="Enter Name"
+           style="padding:8px; margin-right:10px;" />
+
+    <input [(ngModel)]="newEmployee.department"
+           placeholder="Enter Department"
+           style="padding:8px; margin-right:10px;" />
+
+    <button (click)="addEmployee()"
+            style="padding:8px 16px; background:green; color:white; border:none; cursor:pointer;">
+      Add
+    </button>
+  </div>
+
+  <table border="1" cellpadding="10" style="width:60%; border-collapse:collapse;">
+    <thead style="background:#f0f0f0;">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (emp of employees; track emp.id) {
+        <tr>
+          <td>{{ emp.id }}</td>
+          <td>{{ emp.name }}</td>
+          <td>{{ emp.department }}</td>
+          <td>
+            <button (click)="deleteEmployee(emp.id)"
+                    style="padding:5px 10px; background:red; color:white; border:none; cursor:pointer;">
+              Delete
+            </button>
+          </td>
+        </tr>
+      }
+      @if (employees.length === 0) {
+        <tr>
+          <td colspan="4" style="text-align:center;">No employees found</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
